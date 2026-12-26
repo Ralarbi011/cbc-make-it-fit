@@ -50,29 +50,37 @@ body{padding-bottom:64px}body.has-act{padding-bottom:78px}
 .btn.sm{min-height:44px;padding-inline:16px;border-radius:12px;font-size:15px}.btn[aria-pressed=true]{background:var(--tint);border-color:var(--deep);color:var(--deep)}
 
 /* today */
-.hero{display:grid;gap:10px;padding-top:16px}
-.wish{background:#0f4a38;color:#fff;border-radius:24px;padding:24px 20px 22px;display:grid;gap:18px;align-content:space-between}
-.wish h1{font:600 clamp(48px,15.500vw,76px)/1 Festive,Georgia,serif;letter-spacing:-.01em}
+.wish{background:#0f4a38;color:#fff;min-height:calc(100svh - 128px);display:grid;grid-template-rows:1fr auto;justify-items:center;gap:24px;padding:28px 20px 20px;text-align:center;position:relative;overflow:hidden}
+.wish .mid{align-self:center;display:grid;gap:18px;justify-items:center;position:relative}
+.wish h1{font:600 min(17.600vw,18svh)/1 Festive,Georgia,serif;letter-spacing:-.01em}
 .wish h1 span{display:block}.wish h1 i{font-style:normal;position:relative}
-.wish h1 svg{position:absolute;left:50%;top:.1em;width:.3em;height:.3em;transform:translateX(-32%);fill:var(--hot)}
-.wish p{font-size:17px;line-height:1.4;max-width:34ch;font-weight:500}
+.wish svg{fill:var(--hot)}.wish h1 svg{position:absolute;left:50%;top:.1em;width:.3em;height:.3em;transform:translateX(-32%)}
+.wish p{font-size:clamp(17px,1.700vw,21px);line-height:1.4;max-width:34ch;font-weight:500;text-wrap:balance}
+.wish .go{width:min(100%,400px);margin-top:4px}.wish .btn{background:#fff;border-color:#fff;color:var(--ink)}.wish .btn:hover{background:#e6eeea;border-color:#e6eeea}.wish .btn.o{background:transparent;color:#fff}.wish .btn.o:hover{background:rgb(255 255 255/.12)}
+.wish :focus-visible{outline-color:#fff}
+.sky{position:absolute;inset:0;display:none}.sky svg{position:absolute}
+.now-bar{width:min(100%,560px);background:var(--hot);color:var(--ink);border-radius:18px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;text-decoration:none;font-size:15px;line-height:1.3;font-weight:500;position:relative}
+.now-bar:hover{background:#ff9270}.now-bar b{display:block;font-size:19px;letter-spacing:-.02em;font-weight:650}.now-bar span:last-child{text-align:right;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.today{background:var(--hot);border-radius:24px;padding:18px 20px 20px;display:grid;gap:16px;align-content:space-between}
+@media(min-width:860px){.wish{min-height:calc(100svh - 76px);padding-bottom:32px}.sky{display:block}}
+body.at-home main{padding-bottom:0}
+.intro{padding:20px 0 16px;font-size:17px;line-height:1.4;font-weight:500;max-width:46ch}
+.today{background:var(--hot);border-radius:24px;padding:22px 20px 20px;display:grid;gap:22px}
 .today .k{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
-.today h2{font-size:40px;letter-spacing:-.05em;line-height:1;margin-top:10px}
-.today .d{font-size:17px;line-height:1.35;margin-top:6px;font-weight:500;text-wrap:balance}
+.today h1{font-size:clamp(58px,17.500vw,132px);letter-spacing:-.065em;line-height:.86;margin:22px 0 14px;margin-left:-.04em}
+.today .d{font-size:19px;line-height:1.35;max-width:26ch;font-weight:500;text-wrap:balance}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;border-radius:99px;padding:5px 12px;background:#fff;color:var(--ink);white-space:nowrap}
 .pill.on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink);padding-top:12px}
-.cd b{display:block;font-size:34px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.cd span{font-size:14px;font-weight:500}
-.today .by{font-weight:500;margin-top:10px;font-size:15px}
+.cd b{display:block;font-size:clamp(34px,10vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.cd span{font-size:14px;font-weight:500}
+.today .by{font-weight:500;margin-top:12px}
 .go{display:grid;gap:10px;grid-template-columns:1.25fr 1fr}.go .btn{padding-inline:8px}.go .btn:only-child{grid-column:1/-1}
-@media(max-width:859px){.hero{padding-top:12px}.wish{padding:20px 20px 18px;gap:12px}.wish p{font-size:16px}.today{gap:14px;padding-top:16px}.today h2{margin-top:6px}.today .d{font-size:16px}.today .go{order:1}.today>div:nth-child(2){order:2}}
-@media(min-width:860px) and (max-width:1100px){.today .go{grid-template-columns:1fr}}
+@media(max-width:350px){.go{grid-template-columns:1fr}}
 @media(min-width:860px){
-  .hero{grid-template-columns:1.5fr 1fr;gap:16px;padding-top:24px;min-height:520px}
-  .wish{padding:44px;border-radius:32px}.wish h1{font-size:clamp(76px,9.200vw,120px)}.wish p{font-size:21px}
-  .today{padding:28px;border-radius:32px}.today h2{font-size:56px;margin-top:22px}.today .d{font-size:19px;margin-top:12px}.cd b{font-size:42px}
+  .intro{padding:32px 0 22px;font-size:20px;max-width:none}
+  .today{padding:40px 44px 44px;border-radius:32px;grid-template-columns:1.15fr 1fr;grid-template-areas:"a b" "a c";gap:28px 64px;min-height:430px}
+  .today .a{grid-area:a;display:flex;flex-direction:column}.today .a h1{margin-top:auto}.today .b{grid-area:b;align-self:end}.today .go{grid-area:c;align-self:end}
+  .today .d{font-size:23px}.today .k{justify-content:flex-start}
 }
 /* six challenges */
 .sec{padding-top:56px}.sh{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;margin-bottom:20px}
@@ -132,18 +140,18 @@ footer.ft{border-top:1px solid var(--line);padding-block:36px;font-size:15px;col
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="w">
-  <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17181c"/><path d="M16 6.500c1.100 6 3.400 8.300 9.500 9.500-6.100 1.200-8.400 3.500-9.500 9.500-1.100-6-3.400-8.300-9.500-9.500 6.100-1.200 8.400-3.500 9.500-9.500z" fill="#f57f5b"/></svg><span>Claude Builders Club</span></a>
-  <nav class="nav" aria-label="Main"><a href="#/" data-n="home">Challenges</a><a href="#/entries" data-n="entries">My entries</a><a href="#/rankings" data-n="rankings">Rankings</a><a href="#/community" data-n="community">Community</a></nav>
+  <a class="logo" href="#/" aria-label="Claude Builders Club, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17181c"/><path d="M16 6.500c1.100 6 3.400 8.300 9.500 9.500-6.100 1.200-8.400 3.500-9.500 9.500-1.100-6-3.400-8.300-9.500-9.500 6.100-1.200 8.400-3.500 9.500-9.500z" fill="#f57f5b"/></svg><span>Claude Builders Club</span></a>
+  <nav class="nav" aria-label="Main"><a href="#/" data-n="home">Home</a><a href="#/challenges" data-n="challenges">Challenges</a><a href="#/entries" data-n="entries">My entries</a><a href="#/rankings" data-n="rankings">Rankings</a><a href="#/community" data-n="community">Community</a></nav>
   <div class="me" id="me"></div>
 </div></header>
 <main id="main"></main>
 <footer class="ft"><div class="w"><div class="c">
   <div><b>Claude Builders Club</b><p>University of Ghana, Holiday Challenge. All times are GMT.</p></div>
-  <div><b>Challenge</b><ul><li><a href="#/">Challenges</a></li><li><a href="#/rankings">Rankings</a></li><li><a href="#/community">Community</a></li></ul></div>
+  <div><b>Challenge</b><ul><li><a href="#/">Home</a></li><li><a href="#/challenges">Challenges</a></li><li><a href="#/rankings">Rankings</a></li><li><a href="#/community">Community</a></li></ul></div>
   <div><b>You</b><ul><li><a href="#/entries">My entries</a></li><li><a href="#/profile">Profile</a></li><li id="ftin"></li></ul></div></div>
 </div></footer>
 <nav class="tabs" id="tabs" aria-label="Sections">
-  <a href="#/" data-n="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg>Challenges</a>
+  <a href="#/challenges" data-n="challenges"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg>Challenges</a>
   <a href="#/entries" data-n="entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500V4.500M7.500 8.500 12 4l4.500 4.500M4.500 15v2.500a2.500 2.500 0 0 0 2.500 2.500h10a2.500 2.500 0 0 0 2.500-2.500V15"/></svg>My entries</a>
   <a href="#/rankings" data-n="rankings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V9.500"/></svg>Rankings</a>
   <a href="#/community" data-n="community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4.500 19.500l1.300-4.200A7.500 7.500 0 1 1 20 11.500z"/></svg>Community</a>
@@ -170,7 +178,7 @@ const left=ms=>{const[d,h,m,s]=parts(ms);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:
 const clock=t=>`<div class="cd" role="timer" data-cd="${t}">${['days','hours','mins','secs'].map(u=>`<div><b></b><span>${u}</span></div>`).join('')}</div>`;
 const span=t=>`<span class="num" data-left="${t}"></span>`;
 const blank={name:'Ama Mensah',nick:'ama.builds',course:'BSc Information Technology',level:'Level 300',linkedin:'',github:'',about:'',feature:true,photo:false};
-let member=db.get('member',false),entries=db.get('entries',{}),prof=db.get('profile',blank),pic='',after='#/',tab=0,cheers=new Set,offers=new Set;
+let member=db.get('member',false),entries=db.get('entries',{}),prof=db.get('profile',blank),pic='',after='#/challenges',tab=0,cheers=new Set,offers=new Set;
 const init=s=>esc(s.replace(/[^a-z.\s]/gi,'').split(/[.\s]+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'?');
 const av=(s,c='',mine)=>`<span class="av ${c}"${mine&&pic?` style="background-image:url(${pic})"`:''}>${mine&&pic?'':init(s)}</span>`;
 const top_=(h,p)=>`<div class="w pg"><h1 tabindex="-1">${h}</h1>${p?`<p class="lead">${p}</p>`:''}`;
@@ -179,14 +187,21 @@ const pill=c=>({open:'<span class="pill on">Open</span>',locked:'<span class="pi
 
 const pages={
 home(){
+  const live=C.find(c=>phase(c)==='open'),c=live||C.find(c=>phase(c)==='locked');
+  const star=(a='')=>`<svg viewBox="0 0 20 20" ${a}><path d="M10 0c1.100 6.300 3.600 8.800 10 10-6.400 1.200-8.900 3.700-10 10-1.100-6.300-3.600-8.800-10-10 6.400-1.200 8.900-3.700 10-10z"/></svg>`,st=`<i>ı${star()}</i>`;
+  const sky=[[9,20,34],[17,62,20],[6,78,26],[24,33,14],[89,16,22],[80,42,34],[93,60,16],[84,80,24]].map(([x,y,w],i)=>star(`style="left:${x}%;top:${y}%;width:${w}px;${i%3===1?'fill:#fff':''}"`)).join('');
+  return `<section class="wish"><div class="sky" aria-hidden="true">${sky}</div><div class="mid"><h1 tabindex="-1"><b class="sr">Christmas Holiday Challenges</b><span aria-hidden="true">Chr${st}stmas</span><span aria-hidden="true">Hol${st}day</span><span aria-hidden="true">Challenges</span></h1>
+   <p>${member?`Welcome back, ${esc(prof.nick)}.`:'Six challenges for University of Ghana students, 26 December to 7 January.'}</p>
+   <div class="go">${member?'<a class="btn" href="#/challenges">Go to challenges</a><a class="btn o" href="#/entries">My entries</a>':'<a class="btn" href="#/join">Join the challenge</a><a class="btn o" href="#/signin">Sign in</a>'}</div></div>
+   ${c?`<a class="now-bar" href="#/challenge/${c.n}"><span>${live?'Open now':'Up next'}<b>${c.title}</b></span><span>${live?'Time left':'Opens in'}<b>${span(live?c.close:c.open)}</b></span></a>`:'<a class="now-bar" href="#/rankings"><span>All six are done<b>See the rankings</b></span></a>'}</section>`},
+
+challenges(){
   const live=C.find(c=>phase(c)==='open'),next=C.find(c=>phase(c)==='locked'),c=live||next;
-  const st='<i>ı<svg viewBox="0 0 20 20"><path d="M10 0c1.100 6.300 3.600 8.800 10 10-6.400 1.200-8.900 3.700-10 10-1.100-6.300-3.600-8.800-10-10 6.400-1.200 8.900-3.700 10-10z"/></svg></i>';
-  const wish=`<section class="wish"><h1 tabindex="-1"><b class="sr">Christmas Holiday Challenges</b><span aria-hidden="true">Chr${st}stmas</span><span aria-hidden="true">Hol${st}day</span><span aria-hidden="true">Challenges</span></h1><p>${member?`Hi ${esc(prof.nick)}. ${live?entries[c.n]?'Your entry is in. You can edit it until the deadline.':'Here’s today’s challenge.':c?'Here’s what’s next.':'Thanks for taking part.'}`:'Six challenges for University of Ghana students, 26 December to 7 January.'}</p></section>`;
-  const today=!c?'<section class="today"><div><h2>All six are done</h2><p class="d">See where everyone finished.</p></div><div class="go"><a class="btn" href="#/rankings">See the rankings</a></div></section>':
-  `<section class="today"><div><div class="k"><span>Challenge ${c.n}${c.kind&&c.kind!==c.title?', '+c.kind.toLowerCase():''}</span>${live?'<span class="pill on">Open</span>':'<span class="pill">Up next</span>'}</div><h2>${c.title}</h2><p class="d">${c.line||(live?'The brief is open.':'The brief appears here when it opens.')}</p></div>
-   <div>${clock(live?c.close:c.open)}<p class="by">${live?'Closes':'Opens'} ${long(live?c.close:c.open)}</p></div>
+  const hero=!c?`<section class="today"><div class="a"><div class="k">All six challenges are done</div><h1 tabindex="-1">Thank you</h1><p class="d">See where everyone finished.</p></div><div class="go"><a class="btn" href="#/rankings">See the rankings</a></div></section>`:
+  `<section class="today"><div class="a"><div class="k"><span>Challenge ${c.n}${c.kind&&c.kind!==c.title?', '+c.kind.toLowerCase():''}</span>${live?'<span class="pill on">Open</span>':'<span class="pill">Up next</span>'}</div><h1 tabindex="-1">${c.title}</h1><p class="d">${c.line||(live?'The brief is open.':'The brief appears here when it opens.')}</p></div>
+   <div class="b">${clock(live?c.close:c.open)}<p class="by">${live?'Closes':'Opens'} ${long(live?c.close:c.open)}</p></div>
    <div class="go">${live?cta(c)+`<a class="btn o" href="#/challenge/${c.n}">Read the brief</a>`:member?'<a class="btn" href="#/entries">See my entries</a>':'<a class="btn" href="#/join">Join the challenge</a>'}</div></section>`;
-  return `<div class="w"><div class="hero">${wish}${today}</div>
+  return `<div class="w"><p class="intro">${member?`Hi ${esc(prof.nick)}. ${live?entries[c.n]?'Your entry is in. You can edit it until the deadline.':'Here’s today’s challenge.':'Here’s what’s next.'}`:'Six holiday challenges for University of Ghana students, 26 December to 7 January.'}</p>${hero}
   <section class="sec"><div class="sh"><h2>All six challenges</h2><p class="soft">Each opens at 09:00 and closes at 23:59 the next day.</p></div><div class="six">${C.map(c=>{const p=phase(c),e=entries[c.n];
     return `<a href="#/challenge/${c.n}" class="${p==='open'?'now':''}"><div class="dt">${fmt(c.open,{day:'numeric',month:'short'})}<small>${fmt(c.open,{weekday:'long'})}</small></div><div class="t"><h3>${c.title}</h3><p>${/^Ch/.test(c.title)?'To be announced':'Challenge '+c.n+(c.kind!==c.title?', '+c.kind.toLowerCase():'')}</p></div><div class="st">${e?'Entered<small>'+(p==='open'?'Open to edits':p==='results'?'Results out':'Being judged')+'</small>':p==='open'?span(c.close)+'<small>left</small>':p==='locked'?'<small>Opens in</small>'+span(c.open):p==='judging'?'Closed':'Results out'}</div></a>`}).join('')}</div></section></div>`},
 
@@ -200,7 +215,7 @@ challenge(n){
    <div><h2>What the executives will look for</h2><ul class="pts"><li><b>Fit:</b> does your design serve its audience and its purpose?</li><li><b>Clarity:</b> can someone find Join, today’s challenge and the submit button instantly?</li><li><b>Craft:</b> layout, type, colour and the small details.</li><li><b>Reasoning:</b> you can explain why you made the choices you made.</li></ul></div>
    <div><h2>How to submit</h2><ul class="pts"><li><b>Send an image, a link, or both.</b> Images can be PNG, JPG or WEBP up to 10&nbsp;MB. Put several pages side by side, or in one PDF. Links must start with https://.</li><li><b>Describe it in up to 1000 characters:</b> who you designed for and what you changed, your biggest decision and why, and how you used Claude.</li><li><b>Change your mind.</b> You can edit your entry as many times as you like until the deadline.</li></ul></div>
    <blockquote class="q">“Design is not just what it looks like and feels like. Design is how it works.”<footer>Steve Jobs</footer></blockquote></div>`;
-  return `<div class="w pg" style="padding-top:12px"><a class="back" href="#/">← All challenges</a><h1 tabindex="-1" style="margin-top:8px">${c.title}</h1><div class="meta">${pill(c)}<span class="soft">Challenge ${n}${c.kind&&c.kind!==c.title?', '+c.kind.toLowerCase():''}</span></div><div class="two">${body}${side}</div></div>`},
+  return `<div class="w pg" style="padding-top:12px"><a class="back" href="#/challenges">← All challenges</a><h1 tabindex="-1" style="margin-top:8px">${c.title}</h1><div class="meta">${pill(c)}<span class="soft">Challenge ${n}${c.kind&&c.kind!==c.title?', '+c.kind.toLowerCase():''}</span></div><div class="two">${body}${side}</div></div>`},
 
 submit(n){
   const c=C[n-1],e=entries[n]||{},v=db.get('draft'+n,null)||e;
@@ -229,7 +244,7 @@ entries(){
   const k=Object.keys(entries),live=C.find(c=>phase(c)==='open');
   return top_('My entries',`${k.length} of 6 challenges entered.`)+`<div class="prog" aria-hidden="true">${C.map(c=>`<i class="${entries[c.n]?'y':''}"></i>`).join('')}</div>`+
   (k.length?k.map(n=>{const c=C[n-1],e=entries[n],o=phase(c)==='open';return `<article class="ent"><div><p class="soft">Challenge ${n}</p><h2>${c.title}</h2><p style="margin-top:8px">${[e.link,e.file].filter(Boolean).map(esc).join('<br>')}</p><p class="soft">${o?'Closes in '+span(c.close):phase(c)==='judging'?'Being judged. Results '+long(c.res):'Results are out'}</p></div>${o?`<a class="btn" href="#/submit/${n}">Edit entry</a>`:phase(c)==='results'?'<a class="btn" href="#/rankings">See the rankings</a>':''}</article>`}).join(''):'')+
-  (live&&!entries[live.n]?`<div class="box"><h2>${k.length?'':'No entries yet. '}${live.title} is open</h2><p>You have ${span(live.close)} left to enter.</p><a class="btn" href="#/challenge/${live.n}">Read the brief</a></div>`:!k.length?'<div class="box"><h2>No entries yet</h2><p>Your work shows up here once you enter a challenge.</p><a class="btn" href="#/">See the challenges</a></div>':'')+'</div>'},
+  (live&&!entries[live.n]?`<div class="box"><h2>${k.length?'':'No entries yet. '}${live.title} is open</h2><p>You have ${span(live.close)} left to enter.</p><a class="btn" href="#/challenge/${live.n}">Read the brief</a></div>`:!k.length?'<div class="box"><h2>No entries yet</h2><p>Your work shows up here once you enter a challenge.</p><a class="btn" href="#/challenges">See the challenges</a></div>':'')+'</div>'},
 
 rankings(){
   const out=C.map(c=>phase(c)==='results'),any=out.some(Boolean),S=[['kofi.codes',9.4],['esi.makes',9.1],['nana.dev',8.8],['yaw.builds',8.3],['adjoa.ui',7.9],['kwesi.ai',7.6]],max=tab?10:60;
@@ -260,13 +275,13 @@ forgot(){return auth('Reset your password','Enter your email and we’ll send yo
 const em='<div><label for="ae">Email</label><input id="ae" type="email" inputmode="email" autocomplete="off"></div>',pw=h=>`<div><label for="ap">Password</label><div class="pw"><input id="ap" type="password" autocomplete="off"><button type="button" id="sh">Show</button></div>${h?`<p class="h">${h}</p>`:''}</div>`;
 const auth=(h,p,f,b,x)=>top_(h,p)+`<form class="f n" id="auth" novalidate>${f}<p class="e" role="alert"></p><button class="btn">${b}</button>${x}<p class="h" style="margin:0">This is a prototype. Nothing you type here is sent or saved, so don’t use a real password.</p></form></div>`;
 
-const titles={home:'',challenge:'Challenge',submit:'Submit',sent:'Entry sent',entries:'My entries',rankings:'Rankings',community:'Community',profile:'Your profile',join:'Join',signin:'Sign in',forgot:'Reset password'};
+const titles={home:'',challenges:'Challenges',challenge:'Challenge',submit:'Submit',sent:'Entry sent',entries:'My entries',rankings:'Rankings',community:'Community',profile:'Your profile',join:'Join',signin:'Sign in',forgot:'Reset password'};
 let page='home',arg=1,sig='';
 function chrome(){
   $('#me').innerHTML=member?`<a href="#/profile" aria-label="Your profile" style="text-decoration:none">${av(prof.nick,'',true)}</a>`:`<a class="btn o" href="#/signin">Sign in</a><a class="btn wide" href="#/join">Join</a>`;
   $('#ftin').innerHTML=member?'<button type="button" data-out>Sign out</button>':'<a href="#/signin">Sign in</a>';
-  const on=['challenge','submit','sent'].includes(page)?'home':page;$$('[data-n]').forEach(a=>a.dataset.n===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const c=C[arg-1],a=page==='challenge'&&phase(c)==='open';$('#act').hidden=!a;$('#tabs').hidden=a;document.body.classList.toggle('has-act',a);
+  const on=['challenge','submit','sent'].includes(page)?'challenges':page;$$('[data-n]').forEach(a=>a.dataset.n===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const c=C[arg-1],a=page==='challenge'&&phase(c)==='open';$('#act').hidden=!a;$('#tabs').hidden=a;document.body.classList.toggle('has-act',a);document.body.classList.toggle('at-home',page==='home');
   $('#act').innerHTML=a?`<div><b>${span(c.close)}</b><span>left to enter</span></div>${cta(c)}`:'';
 }
 function draw(move){
@@ -297,7 +312,7 @@ function wire(){
     A.onsubmit=e=>{e.preventDefault();const is=$$('input',A);is.forEach(i=>i.removeAttribute('aria-invalid'));const b=is.find(i=>!i.value.trim()||i.id==='ae'&&!/^\S+@\S+\.\S+$/.test(i.value)||i.id==='ap'&&page==='join'&&i.value.length<8);
       if(b){b.setAttribute('aria-invalid','true');b.focus();$('.e',A).textContent=b.id==='an'?'Enter your name.':b.id==='ae'?'Enter a full email address.':page==='join'?'Use at least 8 characters.':'Enter your password.';return}
       if(page==='forgot'){A.innerHTML='<h2 role="status">Check your email</h2><p>If that address has an account, a reset link is on its way.</p><a class="btn" href="#/signin">Back to sign in</a>';return}
-      member=true;db.set('member',true);const g=after;after='#/';location.hash=g}}
+      member=true;db.set('member',true);const g=after;after='#/challenges';location.hash=g}}
   const P=$('#prof');if(P){const n=()=>$('#pac').textContent=`${$('#pa').value.length} of 300 characters`;n();$('#pa').oninput=n;P.oninput=()=>$('#ps').textContent='';
     const read=()=>({name:$('#pn').value.trim(),nick:$('#pk').value.trim(),course:$('#pc').value.trim(),level:$('#pl').value,linkedin:$('#pi').value.trim(),github:$('#pg').value.trim(),about:$('#pa').value,feature:$('#pf').checked,photo:$('#pp').checked});
     $('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;prof=read();pic=URL.createObjectURL(f);draw()};
