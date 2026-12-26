@@ -165,7 +165,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const db={get(k,d){try{return JSON.parse(localStorage.getItem('cbc2.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cbc2.'+k,JSON.stringify(v))}catch{}}};
 const H=36e5,D=24*H,U=Date.UTC;
 /* opens 09:00, closes 23:59 the next day; results a day after that */
-const C=[[U(2026,11,26,9),'Make It Fit','Design','Redesign the CBC Holiday Challenge site.'],[U(2026,11,28,9),'Research','Research'],[U(2026,11,30,9),'Build','Build'],[U(2027,0,2,9),'Build','Build'],[U(2027,0,4,9),'Challenge 5',''],[U(2027,0,6,9),'Challenge 6','']]
+const C=[[U(2026,11,26,9),'Make It Fit','Design','Redesign the CBC Holiday Challenge site.'],[U(2026,11,28,9),'Research','Research'],[U(2026,11,30,9),'Build','Build'],[U(2027,0,2,9),'Build','Build'],[U(2027,0,4,9),'Build','Build'],[U(2027,0,6,9),'Design','Design']]
  .map(([open,title,kind,line],i)=>({n:i+1,open,title,kind,line,close:open+38*H+59*6e4,res:open+62*H+59*6e4}));
 let shift=Date.parse(new URLSearchParams(location.search).get('at')||'')||null,base=Date.now();
 const now=()=>shift?shift+Date.now()-base:Date.now();
@@ -203,7 +203,7 @@ challenges(){
    <div class="go">${live?cta(c)+`<a class="btn o" href="#/challenge/${c.n}">Read the brief</a>`:member?'<a class="btn" href="#/entries">See my entries</a>':'<a class="btn" href="#/join">Join the challenge</a>'}</div></section>`;
   return `<div class="w"><p class="intro">${member?`Hi ${esc(prof.nick)}. ${live?entries[c.n]?'Your entry is in. You can edit it until the deadline.':'Here’s today’s challenge.':'Here’s what’s next.'}`:'Six holiday challenges for University of Ghana students, 26 December to 7 January.'}</p>${hero}
   <section class="sec"><div class="sh"><h2>All six challenges</h2><p class="soft">Each opens at 09:00 and closes at 23:59 the next day.</p></div><div class="six">${C.map(c=>{const p=phase(c),e=entries[c.n];
-    return `<a href="#/challenge/${c.n}" class="${p==='open'?'now':''}"><div class="dt">${fmt(c.open,{day:'numeric',month:'short'})}<small>${fmt(c.open,{weekday:'long'})}</small></div><div class="t"><h3>${c.title}</h3><p>${/^Ch/.test(c.title)?'To be announced':'Challenge '+c.n+(c.kind!==c.title?', '+c.kind.toLowerCase():'')}</p></div><div class="st">${e?'Entered<small>'+(p==='open'?'Open to edits':p==='results'?'Results out':'Being judged')+'</small>':p==='open'?span(c.close)+'<small>left</small>':p==='locked'?'<small>Opens in</small>'+span(c.open):p==='judging'?'Closed':'Results out'}</div></a>`}).join('')}</div></section></div>`},
+    return `<a href="#/challenge/${c.n}" class="${p==='open'?'now':''}"><div class="dt">${fmt(c.open,{day:'numeric',month:'short'})}<small>${fmt(c.open,{weekday:'long'})}</small></div><div class="t"><h3>${c.title}</h3><p>Challenge ${c.n}${c.kind!==c.title?', '+c.kind.toLowerCase():''}</p></div><div class="st">${e?'Entered<small>'+(p==='open'?'Open to edits':p==='results'?'Results out':'Being judged')+'</small>':p==='open'?span(c.close)+'<small>left</small>':p==='locked'?'<small>Opens in</small>'+span(c.open):p==='judging'?'Closed':'Results out'}</div></a>`}).join('')}</div></section></div>`},
 
 challenge(n){
   const c=C[n-1],p=phase(c),side=`<aside class="side">${p==='open'||p==='locked'?`<div><p class="lb">${p==='open'?'Time left':'Opens in'}</p>${clock(p==='open'?c.close:c.open)}</div>`:''}${p==='open'?cta(c):''}
